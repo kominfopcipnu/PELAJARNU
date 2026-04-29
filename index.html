@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOMINFOPCIPNUIPPNU - Gerbangpelajarnu</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .header-tag {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* Category Tabs */
+        .tabs {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 15px 25px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+
+        /* Grid Menu */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .menu-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B6B);
+            transition: left 0.5s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .menu-card:hover .menu-icon {
+            transform: scale(1.15) rotateY(360deg);
+        }
+
+        /* Icon Colors */
+        .drive-icon { background: linear-gradient(135deg, #4285f4, #34a853); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .insta-icon { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .whatsapp-icon { background: linear-gradient(135deg, #25D366, #128C7E); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .menu-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .menu-desc {
+            color: #7f8c8d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-handle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.2rem; }
+            .tabs { flex-direction: column; align-items: center; }
+            .grid-container { grid-template-columns: 1fr; gap: 25px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .logo { font-size: 1.9rem; }
+            .menu-card { padding: 25px 20px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Category Visibility */
+        .category { display: none; }
+        .category.active { display: block; animation: fadeInUp 0.5s ease; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">PELAJAR.NU.SKH</div>
+            <div class="subtitle">Portal Resmi Akses Cepat media sosial & file organisasi</div>
+            <div class="header-tag">PELAJARNUSKH X KOMINFO.PC</div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showCategory('drive')">
+                <i class="fab fa-google-drive"></i> Google Drive
+            </button>
+            <button class="tab-btn" onclick="showCategory('instagram')">
+                <i class="fab fa-instagram"></i> Instagram 
+            </button>
+            <button class="tab-btn" onclick="showCategory('whatsapp')">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+        </div>
+
+        <!-- Google Drive Category -->
+        <div id="drive" class="category active">
+            <div class="grid-container">
+                <a href="https://drive.google.com/drive/folders/1uEqODCZnMs-DlhbzJFcoMm6fPkGxP-Ri" target="_blank" class="menu-card">
+                    <i class="fab fa-google-drive menu-icon drive-icon"></i>
+                    <div class="menu-title">Dokumen Resmi</div>
+                    <div class="menu-desc">Arsip Dokumen, Laporan, & Dokumen Penting Sekretaris Cabang</div>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1H4rLoi8kn8wSBSuxZKoGQFWf8kuhNukR?usp=sharing" target="_blank" class="menu-card">
+                    <i class="fas fa-file-archive menu-icon drive-icon"></i>
+                    <div class="menu-title">Media & Foto</div>
+                    <div class="menu-desc">Galeri kegiatan & dokumentasi resmi PIMPINAN CABANG</div>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1jIe5twBKrdcLTVfPVEknY0hb5jf08UUP?usp=sharing" target="_blank" class="menu-card">
+                    <i class="fas fa-video menu-icon drive-icon"></i>
+                    <div class="menu-title">Video Kegiatan</div>
+                    <div class="menu-desc">Rekaman acara & materi organisasi</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Instagram Category -->
+        <div id="instagram" class="category">
+            <div class="grid-container">
+                <div class="menu-card">
+                    <i class="fab fa-instagram menu-icon insta-icon"></i>
+                    <div class="menu-title">13 Profil Instagram PAC KAB.SUKOHARJO</div>
+                    <div class="menu-desc">Akun-akun strategis KOMINFOPCIPNU IPPNU</div>
+                    <div class="profile-grid">
+                        <a href="https://www.instagram.com/ipnuippnusukoharjo?igsh=MTY1MGp6YWNjOGNhMw==" target="_blank" class="profile-card">
+                            <div class="profile-name">PIMPINAN CABANG</div>
+                            <div class="profile-handle">@ipnuippnusukoharjo</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnu.grogol?igsh=MTExZmd0ZzExdHhqYw==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC GROGOL</div>
+                            <div class="profile-handle">@pacipnuippnu.grogol</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnumojolaban?igsh=bXI0bDJyYnBreXJ5" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC MOJOLABAN</div>
+                            <div class="profile-handle">@pacipnuippnumojolaban</div>
+                        </a>
+                        <a href="https://www.instagram.com/ipnuippnunguter?igsh=d25sdHV3b2k2djRk" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC NGUTER</div>
+                            <div class="profile-handle">@pcipnuippnunguter</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnutawangsari_?igsh=MTRsaHNzcmNpM3I5eg==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC TAWANGSARI</div>
+                            <div class="profile-handle">@pacipnuippnutawangsari</div>
+                        </a>
+                        <a href="https://www.instagram.com/pac.ipnuippnuweru?igsh=MXBsMmtrdG8wM3Njbw==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC WERU</div>
+                            <div class="profile-handle">@ipnuippnuweru</div>
+                        </a>
+                        <a href="https://www.instagram.com/pac.ipnuippnupolokarto?igsh=MTM1NzV0b2o4eWEwNA==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC POLOKARTO</div>
+                            <div class="profile-handle">@pac.ipnuippnupolokarto</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnukartasura?igsh=cjhqaHg0aDBibGgy" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC KARTASURA</div>
+                            <div class="profile-handle">@pacipnuippnukartasura</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnu_bulu?igsh=MXZldWgyNzFpMDNwOA==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC BULU</div>
+                            <div class="profile-handle">@pacipnuippnu_bulu</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnuskh?igsh=MWdscG00dDFpcTg0eQ==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC SUKOHARJO</div>
+                            <div class="profile-handle">@pacipnuippnuskh</div>
+                        </a>
+                        <a href="https://www.instagram.com/pacipnuippnubendosari?igsh=MTFsZ2E2Nzl3cm9haw==" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC BENDOSARI</div>
+                            <div class="profile-handle">@pacipnuippnubendosari</div>
+                        </a>
+                        <a href="https://www.instagram.com/ipnu.ippnu.gatak?igsh=ZmQ0eHJrNTljdmNl" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC GATAK</div>
+                            <div class="profile-handle">@ipnu.ippnu.gatak</div>
+                        </a>
+                        <a href="https://www.instagram.com/pac_ipnuippnu_baki?igsh=Z24ydmNmdXcxZHBx" target="_blank" class="profile-card">
+                            <div class="profile-name">PAC BAKI</div>
+                            <div class="profile-handle">@pac_ipnuippnu_baki</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Category -->
+        <div id="whatsapp" class="category">
+            <div class="grid-container">
+                <a href="https://wa.me/qr/FNF634TRVELJO1" target="_blank" class="menu-card">
+                    <i class="fab fa-whatsapp menu-icon whatsapp-icon"></i>
+                    <div class="menu-title">SEKRETARIS CABANG</div>
+                    <div class="menu-desc">Kontak utama SEKRETARIS Pimpinan Cabang</div>
+                </a>
+                <a href="https://wa.me/message/7LBXOKV6DKJGM1" target="_blank" class="menu-card">
+                    <i class="fab fa-whatsapp menu-icon whatsapp-icon"></i>
+                    <div class="menu-title">Departemen KOMINFO</div>
+                    <div class="menu-desc">Tim media sosial & publikasi</div>
+                </a>
+                <a href="https://wa.me/6285771787644" target="_blank" class="menu-card">
+                    <i class="fab fa-whatsapp menu-icon whatsapp-icon"></i>
+                    <div class="menu-title">Departemen Pers</div>
+                    <div class="menu-desc">Kontak Pers.</div>
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb7kWx5KQuJMcGq1W306" target="_blank" class="menu-card">
+                    <i class="fas fa-users menu-icon whatsapp-icon"></i>
+                    <div class="menu-title">saluran KOMINFO</div>
+                    <div class="menu-desc">Komunitas KOMINFOPCIPNU IPPNU</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        function showCategory(category) {
+            // Hide all categories
+            document.querySelectorAll('.category').forEach(cat => {
+                cat.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected category
+            document.getElementById(category).classList.add('active');
+            
+            // Add active to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // WhatsApp links with pre-filled message
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+            const url = new URL(link.href);
+            if (!url.searchParams.get('text')) {
+                url.searchParams.set('text', 'Halo%20KOMINFOPCIPNU%20IPPNU%20SKH%20%F0%9F%93%81');
+                link.href = url.toString();
+            }
+        });
+
+        // Smooth animations
+        document.querySelectorAll('.menu-card, .profile-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-20px) scale(1.03)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
